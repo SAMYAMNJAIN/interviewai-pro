@@ -2,13 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Sparkles } from "lucide-react";
+import { useSession } from "@/hooks/use-session";
 
 const nav = [
   { to: "/", label: "Overview" },
-  { to: "/dashboard", label: "Dashboard" },
 ];
 
 export function Navbar() {
+  const { user } = useSession();
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
@@ -35,12 +36,20 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-            <Link to="/login">Sign in</Link>
-          </Button>
-          <Button asChild size="sm">
-            <Link to="/register">Get started</Link>
-          </Button>
+          {user ? (
+            <Button asChild size="sm">
+              <Link to="/dashboard">Open workspace</Link>
+            </Button>
+          ) : (
+            <>
+              <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                <Link to="/login">Sign in</Link>
+              </Button>
+              <Button asChild size="sm">
+                <Link to="/register">Get started</Link>
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </header>
