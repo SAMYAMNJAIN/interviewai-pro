@@ -87,20 +87,23 @@ function Page() {
         </Card>
       </div>
 
-      {s?.evaluation && (
-        <Card className="border-border/60">
-          <CardContent className="space-y-3 p-6 text-sm">
-            <p><span className="font-medium">Correctness:</span> {s.evaluation.correctness}</p>
-            <p><span className="font-medium">Complexity:</span> {s.evaluation.complexity}</p>
-            <p><span className="font-medium">Style:</span> {s.evaluation.style}</p>
-            {Array.isArray(s.evaluation.suggestions) && (
-              <ul className="list-disc pl-5 text-muted-foreground">
-                {s.evaluation.suggestions.map((x: string, i: number) => <li key={i}>{x}</li>)}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
-      )}
+      {s?.evaluation && (() => {
+        const ev = s.evaluation as any;
+        return (
+          <Card className="border-border/60">
+            <CardContent className="space-y-3 p-6 text-sm">
+              <p><span className="font-medium">Correctness:</span> {ev.correctness}</p>
+              <p><span className="font-medium">Complexity:</span> {ev.complexity}</p>
+              <p><span className="font-medium">Style:</span> {ev.style}</p>
+              {Array.isArray(ev.suggestions) && (
+                <ul className="list-disc pl-5 text-muted-foreground">
+                  {ev.suggestions.map((x: string, i: number) => <li key={i}>{x}</li>)}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+        );
+      })()}
     </div>
   );
 }
