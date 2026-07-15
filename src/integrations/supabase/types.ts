@@ -14,16 +14,254 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      coding_sessions: {
+        Row: {
+          created_at: string
+          difficulty: string
+          evaluation: Json | null
+          id: string
+          language: string
+          prompt: string
+          score: number | null
+          starter_code: string | null
+          status: string
+          submitted_at: string | null
+          submitted_code: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          difficulty?: string
+          evaluation?: Json | null
+          id?: string
+          language?: string
+          prompt: string
+          score?: number | null
+          starter_code?: string | null
+          status?: string
+          submitted_at?: string | null
+          submitted_code?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          difficulty?: string
+          evaluation?: Json | null
+          id?: string
+          language?: string
+          prompt?: string
+          score?: number | null
+          starter_code?: string | null
+          status?: string
+          submitted_at?: string | null
+          submitted_code?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      interview_questions: {
+        Row: {
+          created_at: string
+          expected_answer: string | null
+          feedback: string | null
+          id: string
+          question: string
+          question_index: number
+          score: number | null
+          session_id: string
+          user_answer: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          expected_answer?: string | null
+          feedback?: string | null
+          id?: string
+          question: string
+          question_index: number
+          score?: number | null
+          session_id: string
+          user_answer?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expected_answer?: string | null
+          feedback?: string | null
+          id?: string
+          question?: string
+          question_index?: number
+          score?: number | null
+          session_id?: string
+          user_answer?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "interview_questions_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "interview_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      interview_sessions: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          difficulty: string
+          id: string
+          interview_type: string
+          overall_score: number | null
+          role: string
+          status: string
+          summary: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          difficulty?: string
+          id?: string
+          interview_type?: string
+          overall_score?: number | null
+          role: string
+          status?: string
+          summary?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          difficulty?: string
+          id?: string
+          interview_type?: string
+          overall_score?: number | null
+          role?: string
+          status?: string
+          summary?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          email: string | null
+          full_name: string | null
+          headline: string | null
+          id: string
+          target_role: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          headline?: string | null
+          id: string
+          target_role?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          headline?: string | null
+          id?: string
+          target_role?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      resumes: {
+        Row: {
+          ats_analysis: Json | null
+          ats_score: number | null
+          created_at: string
+          file_name: string
+          file_path: string
+          id: string
+          parsed_text: string | null
+          target_role: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ats_analysis?: Json | null
+          ats_score?: number | null
+          created_at?: string
+          file_name: string
+          file_path: string
+          id?: string
+          parsed_text?: string | null
+          target_role?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ats_analysis?: Json | null
+          ats_score?: number | null
+          created_at?: string
+          file_name?: string
+          file_path?: string
+          id?: string
+          parsed_text?: string | null
+          target_role?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "user" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +388,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["user", "admin"],
+    },
   },
 } as const
