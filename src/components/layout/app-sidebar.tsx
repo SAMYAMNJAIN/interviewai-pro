@@ -9,6 +9,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
 import {
   LayoutDashboard,
@@ -16,25 +17,27 @@ import {
   Code2,
   FileText,
   BarChart3,
-  Settings,
+  Shield,
+  LogOut,
   Sparkles,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useSession, useIsAdmin } from "@/hooks/use-session";
+import { Button } from "@/components/ui/button";
 
 const primary = [
   { title: "Overview", url: "/dashboard", icon: LayoutDashboard },
-  { title: "Interviews", url: "/dashboard", icon: MessageSquare },
-  { title: "Coding", url: "/dashboard", icon: Code2 },
-  { title: "Resumes", url: "/dashboard", icon: FileText },
-];
-
-const secondary = [
-  { title: "Analytics", url: "/dashboard", icon: BarChart3 },
-  { title: "Settings", url: "/dashboard", icon: Settings },
-];
+  { title: "Interviews", url: "/interviews", icon: MessageSquare },
+  { title: "Coding", url: "/coding", icon: Code2 },
+  { title: "Resumes", url: "/resumes", icon: FileText },
+  { title: "Analytics", url: "/analytics", icon: BarChart3 },
+] as const;
 
 export function AppSidebar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isActive = (p: string) => pathname === p;
+  const isActive = (p: string) => pathname === p || pathname.startsWith(p + "/");
+  const { user } = useSession();
+  const isAdmin = useIsAdmin(user?.id);
 
   return (
     <Sidebar collapsible="icon">
@@ -64,24 +67,40 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel>Account</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {secondary.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild tooltip={item.title}>
-                    <Link to={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
+        {isAdmin && (
+          <SidebarGroup>
+            <SidebarGroupLabel>Admin</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild isActive={isActive("/admin")} tooltip="Admin">
+                    <Link to="/admin">
+                      <Shield />
+                      <span>Admin</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
       </SidebarContent>
+      <SidebarFooter>
+        <div className="flex items-center gap-2 p-2 text-xs text-muted-foreground">
+          <span className="truncate">{user?.email}</span>
+        </div>
+        <Button
+          size="sm"
+          variant="ghost"
+          className="mx-2 mb-2 justify-start"
+          onClick={async () => {
+            await supabase.auth.signOut();
+            window.location.href = "/login";
+          }}
+        >
+          <LogOut className="mr-2 h-4 w-4" /> Sign out
+        </Button>
+      </SidebarFooter>
     </Sidebar>
   );
 }
