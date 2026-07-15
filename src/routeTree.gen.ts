@@ -21,6 +21,7 @@ import { Route as AuthenticatedInterviewsRouteImport } from './routes/_authentic
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedCodingRouteImport } from './routes/_authenticated/coding'
 import { Route as AuthenticatedInterviewsSessionIdRouteImport } from './routes/_authenticated/interviews.$sessionId'
+import { Route as AuthenticatedCodingSessionIdRouteImport } from './routes/_authenticated/coding.$sessionId'
 
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
@@ -82,6 +83,12 @@ const AuthenticatedInterviewsSessionIdRoute =
     path: '/$sessionId',
     getParentRoute: () => AuthenticatedInterviewsRoute,
   } as any)
+const AuthenticatedCodingSessionIdRoute =
+  AuthenticatedCodingSessionIdRouteImport.update({
+    id: '/$sessionId',
+    path: '/$sessionId',
+    getParentRoute: () => AuthenticatedCodingRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,11 +96,12 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/coding': typeof AuthenticatedCodingRoute
+  '/coding': typeof AuthenticatedCodingRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/interviews': typeof AuthenticatedInterviewsRouteWithChildren
   '/resumes': typeof AuthenticatedResumesRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/coding/$sessionId': typeof AuthenticatedCodingSessionIdRoute
   '/interviews/$sessionId': typeof AuthenticatedInterviewsSessionIdRoute
 }
 export interface FileRoutesByTo {
@@ -102,11 +110,12 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/coding': typeof AuthenticatedCodingRoute
+  '/coding': typeof AuthenticatedCodingRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/interviews': typeof AuthenticatedInterviewsRouteWithChildren
   '/resumes': typeof AuthenticatedResumesRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/coding/$sessionId': typeof AuthenticatedCodingSessionIdRoute
   '/interviews/$sessionId': typeof AuthenticatedInterviewsSessionIdRoute
 }
 export interface FileRoutesById {
@@ -117,11 +126,12 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/_authenticated/coding': typeof AuthenticatedCodingRoute
+  '/_authenticated/coding': typeof AuthenticatedCodingRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/interviews': typeof AuthenticatedInterviewsRouteWithChildren
   '/_authenticated/resumes': typeof AuthenticatedResumesRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/_authenticated/coding/$sessionId': typeof AuthenticatedCodingSessionIdRoute
   '/_authenticated/interviews/$sessionId': typeof AuthenticatedInterviewsSessionIdRoute
 }
 export interface FileRouteTypes {
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/interviews'
     | '/resumes'
     | '/auth/callback'
+    | '/coding/$sessionId'
     | '/interviews/$sessionId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/interviews'
     | '/resumes'
     | '/auth/callback'
+    | '/coding/$sessionId'
     | '/interviews/$sessionId'
   id:
     | '__root__'
@@ -164,6 +176,7 @@ export interface FileRouteTypes {
     | '/_authenticated/interviews'
     | '/_authenticated/resumes'
     | '/auth/callback'
+    | '/_authenticated/coding/$sessionId'
     | '/_authenticated/interviews/$sessionId'
   fileRoutesById: FileRoutesById
 }
@@ -263,8 +276,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInterviewsSessionIdRouteImport
       parentRoute: typeof AuthenticatedInterviewsRoute
     }
+    '/_authenticated/coding/$sessionId': {
+      id: '/_authenticated/coding/$sessionId'
+      path: '/$sessionId'
+      fullPath: '/coding/$sessionId'
+      preLoaderRoute: typeof AuthenticatedCodingSessionIdRouteImport
+      parentRoute: typeof AuthenticatedCodingRoute
+    }
   }
 }
+
+interface AuthenticatedCodingRouteChildren {
+  AuthenticatedCodingSessionIdRoute: typeof AuthenticatedCodingSessionIdRoute
+}
+
+const AuthenticatedCodingRouteChildren: AuthenticatedCodingRouteChildren = {
+  AuthenticatedCodingSessionIdRoute: AuthenticatedCodingSessionIdRoute,
+}
+
+const AuthenticatedCodingRouteWithChildren =
+  AuthenticatedCodingRoute._addFileChildren(AuthenticatedCodingRouteChildren)
 
 interface AuthenticatedInterviewsRouteChildren {
   AuthenticatedInterviewsSessionIdRoute: typeof AuthenticatedInterviewsSessionIdRoute
@@ -282,14 +313,14 @@ const AuthenticatedInterviewsRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedCodingRoute: typeof AuthenticatedCodingRoute
+  AuthenticatedCodingRoute: typeof AuthenticatedCodingRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedInterviewsRoute: typeof AuthenticatedInterviewsRouteWithChildren
   AuthenticatedResumesRoute: typeof AuthenticatedResumesRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedCodingRoute: AuthenticatedCodingRoute,
+  AuthenticatedCodingRoute: AuthenticatedCodingRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedInterviewsRoute: AuthenticatedInterviewsRouteWithChildren,
   AuthenticatedResumesRoute: AuthenticatedResumesRoute,
