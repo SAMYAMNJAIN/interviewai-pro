@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { generateCodingChallenge } from "@/lib/ai.functions";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/_authenticated/coding")({
+export const Route = createFileRoute("/_authenticated/coding/")({
   head: () => ({ meta: [{ title: "Coding — InterviewAI" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
