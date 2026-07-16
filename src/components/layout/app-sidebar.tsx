@@ -20,6 +20,7 @@ import {
   Shield,
   LogOut,
   Sparkles,
+  User,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession, useIsAdmin } from "@/hooks/use-session";
@@ -31,6 +32,7 @@ const primary = [
   { title: "Coding", url: "/coding", icon: Code2 },
   { title: "Resumes", url: "/resumes", icon: FileText },
   { title: "Analytics", url: "/analytics", icon: BarChart3 },
+  { title: "Profile", url: "/profile", icon: User },
 ] as const;
 
 export function AppSidebar() {

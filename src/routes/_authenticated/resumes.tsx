@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 import { analyzeResume } from "@/lib/ai.functions";
-import { FileText, Upload } from "lucide-react";
+import { FileText, Upload, Download } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/resumes")({
   head: () => ({ meta: [{ title: "Resumes — InterviewAI" }, { name: "robots", content: "noindex" }] }),
@@ -79,10 +79,15 @@ function ResumesPage() {
   });
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8">
-      <header>
+    <div className="mx-auto max-w-5xl space-y-8 print-area">
+      <header className="flex items-start justify-between gap-4">
+        <div>
         <h1 className="font-display text-3xl">Resumes</h1>
         <p className="text-sm text-muted-foreground">Upload your resume for an ATS score and targeted feedback.</p>
+        </div>
+        <Button variant="outline" size="sm" className="no-print" onClick={() => window.print()} aria-label="Download ATS report as PDF">
+          <Download className="mr-2 h-4 w-4" /> Download PDF
+        </Button>
       </header>
 
       <Card className="border-border/60">

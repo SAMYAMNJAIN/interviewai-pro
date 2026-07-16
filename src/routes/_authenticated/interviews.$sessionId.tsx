@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { gradeInterviewAnswer, finalizeInterview } from "@/lib/ai.functions";
 import { toast } from "sonner";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/interviews/$sessionId")({
   head: () => ({ meta: [{ title: "Session — InterviewAI" }, { name: "robots", content: "noindex" }] }),
@@ -61,13 +61,18 @@ function Page() {
   });
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <div>
-        <Button asChild variant="ghost" size="sm" className="px-0">
-          <Link to="/interviews"><ArrowLeft className="mr-1 h-3.5 w-3.5" /> All sessions</Link>
+    <div className="mx-auto max-w-4xl space-y-6 print-area">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <Button asChild variant="ghost" size="sm" className="px-0 no-print">
+            <Link to="/interviews"><ArrowLeft className="mr-1 h-3.5 w-3.5" /> All sessions</Link>
+          </Button>
+          <h1 className="mt-2 font-display text-3xl">{session?.role ?? "Session"}</h1>
+          <p className="text-sm text-muted-foreground">{session?.interview_type} · {session?.difficulty}</p>
+        </div>
+        <Button variant="outline" size="sm" className="no-print" onClick={() => window.print()} aria-label="Download interview summary as PDF">
+          <Download className="mr-2 h-4 w-4" /> Download PDF
         </Button>
-        <h1 className="mt-2 font-display text-3xl">{session?.role ?? "Session"}</h1>
-        <p className="text-sm text-muted-foreground">{session?.interview_type} · {session?.difficulty}</p>
       </div>
 
       {session?.overall_score != null && (
