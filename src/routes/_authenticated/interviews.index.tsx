@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { generateInterviewQuestions } from "@/lib/ai.functions";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/_authenticated/interviews")({
+export const Route = createFileRoute("/_authenticated/interviews/")({
   head: () => ({ meta: [{ title: "Interviews — InterviewAI" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
